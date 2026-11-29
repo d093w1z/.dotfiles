@@ -174,4 +174,4 @@ configuration {
 	kb-mode-previous: "Shift+Left,Super+ISO_Left_Tab";
 	kb-mode-complete: "Super+l";
 }
-@theme "/home/d093w1z/.local/share/rofi/themes/rounded-nord-dark.rasi"
+@theme "~/.config/rofi/theme.rasi"

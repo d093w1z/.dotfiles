@@ -1,0 +1,9 @@
+/* Same palette as polybar [colors] */
+* {
+    background:     #121A1DFF;
+    background-alt: #373B41FF;
+    foreground:     #E4DDDBFF;
+    selected:       #F8D8CDFF;
+    active:         #8ABEB7FF;
+    urgent:         #A54242FF;
+}
