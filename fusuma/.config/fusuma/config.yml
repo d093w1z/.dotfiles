@@ -1,4 +1,8 @@
 # Touchpad gestures for bspwm (fusuma)
+# Needs the user in the `input` group:  sudo gpasswd -a $USER input  (then re-login)
+#
+# 3 fingers = navigate, 4 fingers = move/arrange the focused window
+
 swipe:
   3:
     left:
@@ -6,11 +10,29 @@ swipe:
     right:
       command: 'bspc desktop -f prev.local'
     up:
-      command: 'bspc desktop -l next'        # toggle monocle
+      command: 'bspc desktop -l next'                           # toggle monocle
     down:
       command: '~/.config/rofi/launchers/type-2/launcher.sh'
+  4:
+    left:
+      command: 'bspc node -d next.local --follow'               # take window to next desktop
+    right:
+      command: 'bspc node -d prev.local --follow'
+    up:
+      command: 'rofi -show window'                              # window switcher
+    down:
+      command: 'bspc node -t ~fullscreen'                       # toggle fullscreen
+
 pinch:
   in:
-    command: 'xdotool key ctrl+minus'
+    command: 'xdotool key ctrl+minus'                           # zoom out (browsers, editors)
   out:
     command: 'xdotool key ctrl+plus'
+
+threshold:
+  swipe: 0.6     # default 1; lower = shorter swipe needed
+  pinch: 0.3
+
+interval:
+  swipe: 0.8     # one action per swipe, not several on a long drag
+  pinch: 0.3     # repeat zoom while pinching
