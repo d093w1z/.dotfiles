@@ -140,6 +140,7 @@ start_apps() {
 
     # Start only if not running
     start_app syncthing --no-browser
+    start_app clipmenud
     start_app alacritty
 
     # Auto-lock: after 10 min idle, and before suspend/lid-close (logind)
