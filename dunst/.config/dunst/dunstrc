@@ -1,129 +1,78 @@
+# dunst 1.13 — palette matches polybar/rofi (#121A1D bg, #373B41 alt, #F8D8CD accent)
+# Keys (sxhkd): super+n close, super+shift+n close all, super+` history
+
 [global]
-   
-    ### Display ###
-
-    # Display notifications on monitor with mouse focus
     follow = mouse
-    # Set {width}x{height} and {x_pos}+{y_pos}
-    geometry = "300x30-5-60"
-    # Show number of hidden notifications
+
+    # top-right, below nothing (polybar is at the bottom)
+    width = 320
+    height = (0, 200)
+    origin = top-right
+    offset = (10, 10)
+    notification_limit = 5
+    gap_size = 6
+
+    progress_bar = true
+    progress_bar_height = 6
+    progress_bar_frame_width = 0
+    progress_bar_corner_radius = 3
+
     indicate_hidden = yes
-    # Shrink window if smaller than width
-    shrink = no
-    # Set transparency of notifications
-    transparency = 0
-    # Height of whole notification    
-    notification_height = 0
-    # Height of seperators
-    separator_height = 2
-    # Text and seperator padding
-    padding = 8
-    # Horizontal padding
-    horizontal_padding = 8
-    # Width of frame around window
+    separator_height = 0
+    padding = 10
+    horizontal_padding = 12
     frame_width = 1
-    # Color of frame around window
-    frame_color = "#4287f5"
-    # Sort messages by urgency
+    frame_color = "#373B41"
+    corner_radius = 6
     sort = yes
-    # Idle seconds
-    idle_threshold = 0
+    idle_threshold = 120        # keep notifications while away from the keyboard
 
-    ### Text ###
-    
-    # Set font of notifications
     font = Iosevka 10
-    # Spacing between lines 
-    line-height = 0
-    # Markup parsing
     markup = full
-    # Message format:
-    # %a - appname
-    # %s - summary
-    # %b - body
-    # %i - iconname (with path)
-    # %I - iconname (without path)
-    # %p - progress value (if set)
-    # %n - progress value no extra characters
-    # %% - literal %
-    format = "<b>%a</b>\n<i>%s</i>\n%b"
-    # Align message text horizontally
-    alignment = center
-    # Align message text vertically
+    format = "<b>%s</b>\n%b"
+    alignment = left
     vertical_alignment = center
-    # Show age of message if message is older than x seconds
-    show_age_threshold = -1
-    # Split notifications into multiple lines
-    word_wrap = no
-    # If message too long, add ellipsize to...
+    show_age_threshold = 60
+    word_wrap = yes
     ellipsize = middle
-    # Ignore newlines in notifications
     ignore_newline = no
-    # Stack duplicate notifications
     stack_duplicates = true
-    # Hide number of duplicate notifications
-    hide_duplicate_count = true
-    # Show indicatiors  for urls and actions
+    hide_duplicate_count = false
     show_indicators = no
-   
-    ### Icons ###
-    
-    # Disable icons
-    icon_position = off
 
-    ### History ###
-    
-    # Length of history
+    icon_position = left
+    icon_theme = "Qogir-Dark, Adwaita"   # same as GTK
+    enable_recursive_icon_lookup = true
+    min_icon_size = 0
+    max_icon_size = 32
+
     history_length = 20
-    
-    ### Misc ###
-    
-    # Dmenu path
-    dmenu = /usr/bin/dmenu -p dunst:
-    # Browser
-    browser = /usr/bin/firefox -new-tab
-    # Always run scripts
+    dmenu = /usr/bin/rofi -dmenu -p dunst
+    browser = /usr/bin/xdg-open
     always_run_script = true
-    # Title of notification
     title = Dunst
-    # Notification class
     class = Dunst
-    # Print notification on startup
-    startup_notification = false
-    # Dunst verbosity
-    verbosity = mesg
-    # Corner radius of dunst
-    corner_radius = 15
-    # Ignore dbus closeNotification message
     ignore_dbusclose = false
 
-    ### Mouse ###
-
-    # Left click
     mouse_left_click = close_current
-    # Middle click
-    mouse_middle_click = do_action
-    # Right click
-    mouse_right_click = do_action
+    mouse_middle_click = do_action, close_current
+    mouse_right_click = close_all
 
-[shortcuts]
-
-    # Close one notification
-    close = ctrl+space
-    # Close all notifications
-    close_all = ctrl+shift+space
+[urgency_low]
+    background = "#121A1D"
+    foreground = "#8A8F94"
+    highlight = "#8ABEB7"
+    timeout = 4
 
 [urgency_normal]
-
-    # Normal urgency notifications
-    # background = "#FF0000"
     background = "#121A1D"
-    foreground = "#ffffff"
-    timeout = 5
+    foreground = "#E4DDDB"
+    highlight = "#F8D8CD"
+    timeout = 6
 
 [urgency_critical]
-
-    # High urgency notifications
-    background = "#ffffff"
-    foreground = "#db0101"
+    background = "#121A1D"
+    foreground = "#E4DDDB"
+    frame_color = "#A54242"
+    highlight = "#A54242"
     timeout = 0
