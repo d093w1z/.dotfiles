@@ -171,7 +171,9 @@ alt + f
 
 # toggle redshift (night light) on/off
 super + shift + r
-	pkill -USR1 -x redshift && dunstify -a redshift -r 5554 -t 1500 "Redshift toggled"
+	pkill -USR1 -x redshift && sleep 0.3 && \
+	s=$(grep -o 'Status: [A-Za-z]*' ~/bin/logs/redshift.log | tail -1 | cut -d' ' -f2) && \
+	dunstify -a redshift -r 5554 -t 1500 "Night light" "$s"
 
 # spotify
 XF86Tools
