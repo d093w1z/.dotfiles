@@ -2,22 +2,25 @@
 # Needs the user in the `input` group:  sudo gpasswd -a $USER input  (then re-login)
 #
 # 3 fingers = navigate, 4 fingers = move/arrange the focused window
+# Left/right follow the touchpad's scroll model: natural scrolling is OFF, so fingers
+# move the view (swipe right -> desktop on the right), not the content. If natural
+# scrolling is ever turned on, swap next/prev below to keep them consistent.
 
 swipe:
   3:
     left:
-      command: 'bspc desktop -f next.local'
-    right:
       command: 'bspc desktop -f prev.local'
+    right:
+      command: 'bspc desktop -f next.local'
     up:
       command: 'bspc desktop -l next'                           # toggle monocle
     down:
       command: '~/.config/rofi/launchers/type-2/launcher.sh'
   4:
     left:
-      command: 'bspc node -d next.local --follow'               # take window to next desktop
+      command: 'bspc node -d prev.local --follow'               # take window to previous desktop
     right:
-      command: 'bspc node -d prev.local --follow'
+      command: 'bspc node -d next.local --follow'
     up:
       command: 'rofi -show window'                              # window switcher
     down:
