@@ -5,6 +5,7 @@
 ###############################################
 setopt autocd correct interactivecomments magicequalsubst
 setopt nonomatch notify numericglobsort promptsubst
+setopt auto_pushd pushd_ignore_dups pushd_silent   # `cd -<TAB>` lists recent dirs
 WORDCHARS=${WORDCHARS//\/}
 PROMPT_EOL_MARK=""
 
@@ -14,7 +15,7 @@ PROMPT_EOL_MARK=""
 HISTFILE=~/.zsh_history
 HISTSIZE=50000
 SAVEHIST=50000
-setopt hist_expire_dups_first hist_ignore_dups hist_ignore_space hist_verify share_history
+setopt hist_expire_dups_first hist_ignore_dups hist_ignore_space hist_verify share_history hist_reduce_blanks
 
 alias history="history 0"
 
@@ -50,18 +51,19 @@ zstyle ':completion:*' verbose true
 # GIT PROMPT FUNCTIONS
 ###############################################
 parse_git_branch() {
-  local branch git_status color=green
-  branch=$(git branch --no-color 2>/dev/null | sed -n 's/^\* //p')
-  [[ -z $branch ]] && return
-
-  git_status=$(git status --porcelain 2>/dev/null)
-  [[ -n $git_status ]] && color=yellow
+  local st branch color=green
+  # one git call: first line "## branch...upstream", the rest are changes
+  st=$(git status --porcelain -b 2>/dev/null) || return
+  branch=${${${st%%$'\n'*}#\#\# }%%...*}
+  branch=${branch#No commits yet on }
+  [[ $st == *$'\n'* ]] && color=yellow
 
   echo "[%F{$color}${branch}%F{reset}]"
 }
 
 update_prompt() {
-  PS1="%F{%(#.red.blue)}%n:%1~%F{reset} $(virtualenv_info)$(parse_git_branch) %(!.#.$) "
+  # last exit code in red when non-zero
+  PS1="%(?..%F{red}%?%f )%F{%(#.red.blue)}%n:%1~%F{reset} $(virtualenv_info)$(parse_git_branch) %(!.#.$) "
 }
 
 ###############################################
@@ -107,7 +109,7 @@ toggle_oneline_prompt() {
   zle reset-prompt
 }
 zle -N toggle_oneline_prompt
-bindkey ^P toggle_oneline_prompt
+bindkey '^X^P' toggle_oneline_prompt   # ctrl+x ctrl+p; plain ctrl+p stays "previous command"
 
 ###############################################
 # TERMINAL TITLE
@@ -122,6 +124,11 @@ precmd() {
   print -Pnr -- "$TERM_TITLE"
 }
 
+# while a command runs, the title shows it (useful in rofi's window switcher)
+preexec() {
+  [[ -n $TERM_TITLE ]] && print -nr -- $'\e]0;'"${1[1,60]}"$'\a'
+}
+
 ###############################################
 # COLORS & ALIASES
 ###############################################
@@ -131,6 +138,9 @@ if command -v dircolors >/dev/null; then
 fi
 
 alias ls='ls --color=auto'
+alias grep='grep --color=auto'
+alias diff='diff --color=auto'
+alias ip='ip -color=auto'
 alias ll='ls -l'
 alias la='ls -A'
 alias l='ls -CF'
