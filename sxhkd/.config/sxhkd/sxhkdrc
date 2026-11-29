@@ -89,12 +89,12 @@ super + {o,i}
 	bspc wm -h on
 
 # send to the given desktop
-super + shift + {1-9,0}
-	TMP='{1-9,10}';bspc node -d $TMP; bspc desktop -f $TMP
+super + shift + {1-8}
+	bspc node -d {1-8} --follow
 
 # focus to the given desktop
-super + {1-9,0}
-	bspc desktop -f '{1-9,10}'
+super + {1-8}
+	bspc desktop -f {1-8}
 
 # Rotate tree
 super + shift + {d,a}
@@ -129,7 +129,7 @@ super + ctrl + shift + space
 super + ctrl + u
 	bspc node -n last.\!automatic
 # expand a window by moving one of its side outward
-super + alt + {Left,Down,Up,Right}
+super + alt + {h,j,k,l}
 	bspc node -z {left -20 0,bottom 0 20,top 0 -20,right 20 0}
 
 # contract a window by moving one of its side inward
@@ -218,17 +218,19 @@ shift + Print
 
 
 # Close last message
-control + space
+super + n
     dunstctl close
 
 # Close all messages
-control + shift + space
+super + shift + n
     dunstctl close-all
 
 # Redisplay last message
-control + grave
+super + grave
     dunstctl history-pop
 
-ctrl + period
+# emoji picker
+super + e
     rofimoji -a type -s light
+
 
