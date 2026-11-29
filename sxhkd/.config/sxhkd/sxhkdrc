@@ -169,6 +169,10 @@ alt + Return
 alt + f
 	bash ~/bin/bspwm-scratchpad thunar >> ~/bin/logs/thunar.log 2>&1
 
+# toggle redshift (night light) on/off
+super + shift + r
+	pkill -USR1 -x redshift && dunstify -a redshift -r 5554 -t 1500 "Redshift toggled"
+
 # spotify
 XF86Tools
 	pgrep -x spotify_player > /dev/null || spotify_player &
