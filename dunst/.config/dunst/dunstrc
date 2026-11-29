@@ -76,3 +76,30 @@
     frame_color = "#A54242"
     highlight = "#A54242"
     timeout = 0
+
+# ---- rules ----
+
+# On-screen feedback from key presses: transient, never in history (super+` stays useful)
+[osd_brightness]
+    appname = brightness
+    history_ignore = yes
+    timeout = 2
+
+[osd_redshift]
+    appname = redshift
+    history_ignore = yes
+    timeout = 2
+
+# bspwmrc status ("loaded", "monitor detected"): low priority, not in history
+[bspwm_status]
+    appname = BSPWM
+    urgency = low
+    history_ignore = yes
+
+# Don't cover fullscreen video/games; queued notifications show when you leave
+# fullscreen. Critical ones (urgency_critical) still appear immediately.
+[fullscreen_delay]
+    fullscreen = delay
+[fullscreen_critical]
+    msg_urgency = critical
+    fullscreen = show
