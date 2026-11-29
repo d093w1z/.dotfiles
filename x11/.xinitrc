@@ -7,9 +7,9 @@
 # invoke global X session script
 #
 
-#exec xterm
-. /etc/X11/Xsession
-xset +fp /home/d093w1z/.local/share/fonts
+# Arch has no /etc/X11/Xsession; run the distro snippets (dbus env etc.) instead
+for f in /etc/X11/xinit/xinitrc.d/?*.sh; do [ -x "$f" ] && . "$f"; done
+xset +fp "$HOME/.local/share/fonts"
 xset fp rehash
-sxhkd &
+# sxhkd is started by bspwmrc
 exec bspwm 2>~/.bspwm.err > ~/.bspwm.out
