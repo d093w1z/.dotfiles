@@ -12,9 +12,9 @@ PROMPT_EOL_MARK=""
 # HISTORY
 ###############################################
 HISTFILE=~/.zsh_history
-HISTSIZE=5000
-SAVEHIST=5000
-setopt hist_expire_dups_first hist_ignore_dups hist_ignore_space hist_verify
+HISTSIZE=50000
+SAVEHIST=50000
+setopt hist_expire_dups_first hist_ignore_dups hist_ignore_space hist_verify share_history
 
 alias history="history 0"
 
@@ -55,7 +55,7 @@ parse_git_branch() {
   [[ -z $branch ]] && return
 
   git_status=$(git status --porcelain 2>/dev/null)
-  [[ $git_status =~ "^ M" || $git_status =~ "^ A" || $git_status =~ "^\?\?" || $git_status =~ "^ D" ]] && color=yellow
+  [[ -n $git_status ]] && color=yellow
 
   echo "[%F{$color}${branch}%F{reset}]"
 }
@@ -140,12 +140,17 @@ alias rmf='rm -rf'
 ###############################################
 # PATH
 ###############################################
-PATH=$PATH:$HOME/.local/bin:$HOME/bin:/snap/bin
+typeset -U path   # no duplicates in nested shells
+path+=($HOME/.local/bin $HOME/bin)
 
 ###############################################
 # FASTFETCH
 ###############################################
-fastfetch
+# only in a fresh terminal: not in nested shells or the VS Code terminal
+if [[ -z $FASTFETCH_SHOWN && $TERM_PROGRAM != vscode ]]; then
+  export FASTFETCH_SHOWN=1
+  fastfetch
+fi
 
 ###############################################
 # PLUGINS (LOAD ORDER IS CRUCIAL)
