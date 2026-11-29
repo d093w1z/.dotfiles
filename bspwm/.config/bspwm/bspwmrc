@@ -143,7 +143,7 @@ start_apps() {
     restart_app blueman-applet
     restart_app fusuma
     restart_app picom   # backend/vsync etc. in picom.conf
-    restart_app redshift-gtk
+    restart_app redshift -v   # -v logs "Status: Enabled/Disabled", read by the super+shift+r toggle
     restart_app sxhkd
 
     # Start only if not running
@@ -166,6 +166,8 @@ main() {
     : > "$OUTPUT_LOG"
     : > "$ERROR_LOG"
     : > "$LOG_DIR/bspwm-external-rules.log"
+    # scratchpad apps append (>>) from sxhkd; O_APPEND fds survive truncation
+    for l in obsidian thunar qutebrowser.whatsapp; do : > "$LOG_DIR/$l.log"; done
     rm -f "$LOG_DIR/bspwm-external-rules.debug.log"
 
     $DEBUG && set -x
