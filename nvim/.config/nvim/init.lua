@@ -609,6 +609,8 @@ require("lazy").setup({
 				-- ts_ls = {},
 				--
 
+				bashls = {}, -- dotfiles/scripts; diagnostics come from shellcheck (installed below)
+
 				lua_ls = {
 					-- cmd = { ... },
 					-- filetypes = { ... },
@@ -641,23 +643,19 @@ require("lazy").setup({
 			local ensure_installed = vim.tbl_keys(servers or {})
 			vim.list_extend(ensure_installed, {
 				"stylua", -- Used to format Lua code
+				"shellcheck", -- used by bashls
 			})
 			require("mason-tool-installer").setup({ ensure_installed = ensure_installed })
 
+			-- nvim 0.11+ native LSP config. mason-lspconfig v2 dropped `handlers`, so the
+			-- old lspconfig[...].setup() path never applied these settings (and is deprecated).
+			for name, server in pairs(servers) do
+				server.capabilities = vim.tbl_deep_extend("force", {}, capabilities, server.capabilities or {})
+				vim.lsp.config(name, server)
+			end
 			require("mason-lspconfig").setup({
-				ensure_installed = {}, -- explicitly set to an empty table (Kickstart populates installs via mason-tool-installer)
-				------------------ automatic_installation = false,
-				automatic_installation = { exclude = {} }, -- or just nil
-				handlers = {
-					function(server_name)
-						local server = servers[server_name] or {}
-						-- This handles overriding only values explicitly passed
-						-- by the server configuration above. Useful when disabling
-						-- certain features of an LSP (for example, turning off formatting for ts_ls)
-						server.capabilities = vim.tbl_deep_extend("force", {}, capabilities, server.capabilities or {})
-						require("lspconfig")[server_name].setup(server)
-					end,
-				},
+				ensure_installed = {}, -- installs come from mason-tool-installer
+				automatic_enable = { exclude = { "stylua" } }, -- stylua is a formatter (conform), not an LSP
 			})
 		end,
 	},
@@ -812,8 +810,11 @@ require("lazy").setup({
 		config = function()
 			---@diagnostic disable-next-line: missing-fields
 			require("tokyonight").setup({
+				transparent = true, -- use alacritty's background (#121A1D, same as polybar/rofi)
 				styles = {
 					comments = { italic = false }, -- Disable italics in comments
+					sidebars = "transparent",
+					floats = "dark",
 				},
 			})
 
@@ -958,4 +959,5 @@ require("lazy").setup({
 -- The line beneath this is called `modeline`. See `:help modeline`
 -- vim: ts=2 sts=2 sw=2 et
 
-require("d093w1z")
+-- was in lua/d093w1z/remap.lua, which was never loaded (its init.lua was empty)
+vim.keymap.set("n", "<leader>pv", vim.cmd.Ex, { desc = "File explorer (netrw)" })
