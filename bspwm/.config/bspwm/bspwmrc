@@ -167,7 +167,7 @@ main() {
     : > "$ERROR_LOG"
     : > "$LOG_DIR/bspwm-external-rules.log"
     # scratchpad apps append (>>) from sxhkd; O_APPEND fds survive truncation
-    for l in obsidian thunar qutebrowser.whatsapp; do : > "$LOG_DIR/$l.log"; done
+    for l in obsidian thunar qutebrowser.whatsapp wiremix; do : > "$LOG_DIR/$l.log"; done
     rm -f "$LOG_DIR/bspwm-external-rules.debug.log"
 
     $DEBUG && set -x

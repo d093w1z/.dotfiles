@@ -207,7 +207,19 @@ super + {_,shift,shift + ctrl} + x
 XF86MonBrightness{Up,Down}
 	brightnessctl -q set 5%{+,-} && dunstify -a brightness -r 5553 -t 1500 -h int:value:"$(brightnessctl -m | cut -d, -f4 | tr -d %)" Brightness
 
-# volume
+# switch audio output (headset / speakers / monitor); playing audio follows
+super + a
+	~/bin/audio-switch out
+
+# switch audio input (mic)
+super + ctrl + a
+	~/bin/audio-switch in
+
+# audio mixer scratchpad: per-app volume, devices, mics (wiremix)
+alt + a
+	bash ~/bin/bspwm-scratchpad wiremix "alacritty --class wiremix -o window.dimensions.columns=110 -o window.dimensions.lines=30 -e wiremix" >> ~/bin/logs/wiremix.log 2>&1
+
+# volume (default output only)
 XF86AudioMute
 	~/bin/vol_ctrl.sh mute &
 XF86Audio{Lower,Raise}Volume

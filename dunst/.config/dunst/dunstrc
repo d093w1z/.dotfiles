@@ -85,6 +85,11 @@
     history_ignore = yes
     timeout = 2
 
+[osd_audio]
+    appname = audio
+    history_ignore = yes
+    timeout = 2
+
 [osd_redshift]
     appname = redshift
     history_ignore = yes
