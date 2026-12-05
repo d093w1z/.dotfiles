@@ -8,7 +8,7 @@
 }
 
 window {
-    width:            480px;
+    width:            28em;
     padding:          12px;
     border:           1px;
     border-color:     @background-alt;

@@ -145,6 +145,7 @@ start_apps() {
     restart_app picom   # backend/vsync etc. in picom.conf
     restart_app redshift -v   # -v logs "Status: Enabled/Disabled", read by the super+shift+r toggle
     restart_app sxhkd
+    restart_app dunst   # picks up Xft.dpi (scale = 0 auto-detects it)
 
     # Start only if not running
     start_app syncthing --no-browser
@@ -172,7 +173,8 @@ main() {
 
     $DEBUG && set -x
 
-
+    # Re-read ~/.Xresources so a restart applies Xft.dpi edits (polybar, rofi, dunst follow it)
+    xrdb -merge "$HOME/.Xresources"
 
     # BSPWM settings & monitors (also launches polybar and sets wallpaper)
     configure_bspwm

@@ -16,19 +16,19 @@ mesg="DIR: `xdg-user-dir PICTURES`/Screenshots"
 if [[ "$theme" == *'type-1'* ]]; then
 	list_col='1'
 	list_row='5'
-	win_width='400px'
+	win_width='23.5em'
 elif [[ "$theme" == *'type-3'* ]]; then
 	list_col='1'
 	list_row='5'
-	win_width='120px'
+	win_width='7em'
 elif [[ "$theme" == *'type-5'* ]]; then
 	list_col='1'
 	list_row='5'
-	win_width='520px'
+	win_width='30.5em'
 elif [[ ( "$theme" == *'type-2'* ) || ( "$theme" == *'type-4'* ) ]]; then
 	list_col='5'
 	list_row='1'
-	win_width='670px'
+	win_width='39.5em'
 fi
 
 # Options

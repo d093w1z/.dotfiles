@@ -93,12 +93,12 @@ super + {o,i}
 	bspc wm -h on
 
 # send to the given desktop
-super + shift + {1-8}
-	bspc node -d {1-8} --follow
+super + shift + {1-9}
+	bspc node -d {1-9} --follow
 
 # focus to the given desktop
-super + {1-8}
-	bspc desktop -f {1-8}
+super + {1-9}
+	bspc desktop -f {1-9}
 
 # Rotate tree
 super + shift + {d,a}
@@ -189,7 +189,7 @@ super + v
 
 # show this file's bindings in rofi (comment above each binding = description)
 super + slash
-	awk '/^$/\{d=""\} /^# / && d=="" \{d=substr($0,3)\} /^[a-zA-Z]/\{printf "%-36s %s\n", $0, d; d=""\}' ~/.config/sxhkd/sxhkdrc | rofi -dmenu -i -p keys -theme-str 'window \{width: 760px;\}'
+	awk '/^$/\{d=""\} /^# / && d=="" \{d=substr($0,3)\} /^[a-zA-Z]/\{printf "%-36s %s\n", $0, d; d=""\}' ~/.config/sxhkd/sxhkdrc | rofi -dmenu -i -p keys -theme-str 'window \{width: 45em;\}'
 
 #
 # session
