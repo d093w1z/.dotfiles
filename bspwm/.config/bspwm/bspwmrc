@@ -11,8 +11,6 @@ OUTPUT_LOG="$LOG_DIR/bspwm_output.log"
 ERROR_LOG="$LOG_DIR/bspwm_error.log"
 DEBUG=false   # Set to true to enable set -x tracing
 
-PRIMARY_WALLPAPER="$HOME/bin/wallpaper.jpg"
-INTERNAL_MONITOR="eDP-1"
 
 ###############################################################################
 # UTILITY FUNCTIONS
@@ -46,70 +44,6 @@ start_app() {
 ###############################################################################
 # SETUP FUNCTIONS
 ###############################################################################
-
-# Move desktops "$@" to monitor $1 (creating missing ones); windows go with them
-place_desktops() {
-    local mon="$1" d
-    shift
-    for d in "$@"; do
-        if bspc query -D -d "$d" >/dev/null 2>&1; then
-            bspc desktop "$d" -m "$mon" 2>/dev/null   # fails harmlessly if already there
-        else
-            bspc monitor "$mon" -a "$d"
-        fi
-    done
-}
-
-# Idempotent: runs at startup and on every hotplug/KVM switch
-setup_monitors() {
-    local ext o
-
-    # Turn off outputs that are gone but still active, and wait for bspwm to drop them
-    for o in $(xrandr | awk '/ disconnected (primary )?[0-9]/ {print $1}'); do
-        xrandr --output "$o" --off
-        for _ in $(seq 20); do bspc query -M -m "$o" >/dev/null 2>&1 || break; sleep 0.1; done
-    done
-
-    # First connected output that isn't the laptop panel (name varies: HDMI-1, HDMI-2-1, DP-1...)
-    ext="$(xrandr | awk -v i="$INTERNAL_MONITOR" '/ connected/ && $1 != i {print $1; exit}')"
-
-    if [ -n "$ext" ]; then
-        # Enable output first; bspwm only knows active monitors, and adds them asynchronously
-        xrandr --output "$INTERNAL_MONITOR" --auto --output "$ext" --auto --primary --left-of "$INTERNAL_MONITOR"
-        for _ in $(seq 20); do bspc query -M -m "$ext" >/dev/null 2>&1 && break; sleep 0.1; done
-        # Internal first, so desktop index matches name (^1="1" ... ^8="8") docked or not
-        bspc wm --reorder-monitors "$INTERNAL_MONITOR" "$ext"
-        dunstify -a "BSPWM" "INFO" "External monitor detected: $ext" -r 5551
-        place_desktops "$ext" 5 6 7 8
-        place_desktops "$INTERNAL_MONITOR" 1 2 3 4
-
-    else
-        xrandr --output "$INTERNAL_MONITOR" --auto --primary
-        place_desktops "$INTERNAL_MONITOR" 1 2 3 4 5 6 7 8
-    fi
-
-    # Drop bspwm's default "Desktop" and other strays; their windows merge into a neighbour
-    bspc query -D --names | grep -vxE '[1-8]' | while read -r d; do bspc desktop "$d" -r; done
-
-    [ -n "$ext" ] && bspc monitor "$ext" -o 5 6 7 8 && bspc monitor "$INTERNAL_MONITOR" -o 1 2 3 4
-    [ -z "$ext" ] && bspc monitor "$INTERNAL_MONITOR" -o 1 2 3 4 5 6 7 8
-
-    # Wallpaper and bars follow the new layout
-    feh --bg-fill "$PRIMARY_WALLPAPER"
-    "$HOME/bin/polybar.launch.sh" &
-}
-
-# Re-run setup_monitors on hotplug (KVM switches). udevadm monitor needs no root.
-watch_monitors() {
-    pkill -f "udevadm monitor --udev --subsystem-match=drm"   # previous instance on bspwm restart
-    stdbuf -oL udevadm monitor --udev --subsystem-match=drm | while read -r line; do
-        case "$line" in *" change "*) ;; *) continue ;; esac
-        # KVM switches fire bursts of events; wait until quiet for 1s
-        while read -r -t 1 _; do :; done
-        log "Monitor change detected"
-        setup_monitors
-    done &
-}
 
 configure_bspwm() {
     bspc config border_width 1
@@ -155,7 +89,6 @@ start_apps() {
     # Auto-lock: after 10 min idle, and before suspend/lid-close (logind)
     xset s 600 30
     start_app xss-lock --transfer-sleep-lock -- "$HOME/bin/lock_screen"
-    # start_app nitrogen --set-scaled "$PRIMARY_WALLPAPER"
 }
 
 ###############################################################################
@@ -176,11 +109,12 @@ main() {
     # Re-read ~/.Xresources so a restart applies Xft.dpi edits (polybar, rofi, dunst follow it)
     xrdb -merge "$HOME/.Xresources"
 
-    # BSPWM settings & monitors (also launches polybar and sets wallpaper)
     configure_bspwm
     setup_rules
-    setup_monitors
-    watch_monitors
+    # Monitors follow lid + hotplug (extend / external only / internal only); replaces a running
+    # instance. Desktops, wallpaper and polybar are placed by monitor-hook.
+    "$HOME/bin/lidmon/lidmon" watch --position left-of --hook "$HOME/.config/bspwm/monitor-hook" \
+        >"$LOG_DIR/lidmon.log" 2>&1 &
     start_apps
 
     # Final notification

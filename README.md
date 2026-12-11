@@ -128,12 +128,13 @@ Fusuma needs the user in the `input` group: `sudo gpasswd -a $USER input`, then 
 
 ## Monitor Setup
 
-`bspwmrc` auto-detects monitors at startup and again on every hotplug (KVM switch), via `udevadm monitor`:
+`bspwmrc` starts [lidmon](https://github.com/d093w1z/lidmon) (`~/bin/lidmon`), which sets the layout at startup and again on every lid switch and hotplug, like Windows does. `~/.config/bspwm/monitor-hook` then places desktops, the wallpaper and polybar:
 
-- **Internal panel:** `eDP-1`. **External:** the first other connected output (`HDMI-2-2`, `DP-1`, … — the name is not hardcoded).
-- **Docked:** external is primary and placed left of the laptop; desktops **1–4 on internal**, **5–8 on external**.
-- **Undocked:** all 8 desktops on internal.
-- The internal monitor is always ordered first, so a desktop's index matches its name (`^1` = `1` … `^8` = `8`) whether docked or not.
+- **Internal panel:** `eDP-1`. **External:** the first other connected output (`HDMI-2-1`, `DP-1`, … — the name is not hardcoded).
+- **Docked, lid open:** external is primary and placed left of the laptop; desktops **1–4 on internal**, **5–8 on external**.
+- **Docked, lid closed:** internal panel off, all 8 desktops (and their windows) on the external. Opening the lid extends again.
+- **Undocked:** all 8 desktops on internal; closing the lid suspends (logind).
+- The internal monitor is always ordered first, so a desktop's index matches its name (`^1` = `1` … `^8` = `8`) in every layout.
 - Polybar runs on every active output; the **system tray is always on the internal panel** (falls back to the primary output if it's off).
 
 ---
