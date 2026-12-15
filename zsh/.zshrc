@@ -185,3 +185,29 @@ fi
 if [ -f /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.plugin.zsh ]; then
     . /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.plugin.zsh
 fi
+claude-ghost() (
+  set -e
+  local tmp_dir
+  tmp_dir=$(mktemp -d /tmp/claude-ghost.XXXXXX)
+  trap 'rm -rf "$tmp_dir"' EXIT INT TERM
+
+  # Copy existing OAuth credentials if present (skip if using ANTHROPIC_API_KEY)
+  if [ -f "$HOME/.claude/.credentials.json" ]; then
+    cp "$HOME/.claude/.credentials.json" "$tmp_dir/.credentials.json"
+    chmod 600 "$tmp_dir/.credentials.json"
+  fi
+
+  # Run from an empty directory so Claude doesn't auto-scan your current repo
+  # Remove the next line if you DO want it to read files in your current folder
+  cd "$tmp_dir"
+
+  CLAUDE_CONFIG_DIR="$tmp_dir" \
+  CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 \
+  CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1 \
+  claude \
+    --setting-sources "" \
+    --strict-mcp-config \
+    --no-chrome \
+    "$@"
+)
+
