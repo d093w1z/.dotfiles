@@ -137,6 +137,32 @@ Fusuma needs the user in the `input` group: `sudo gpasswd -a $USER input`, then 
 - The internal monitor is always ordered first, so a desktop's index matches its name (`^1` = `1` … `^8` = `8`) in every layout.
 - Polybar runs on every active output; the **system tray is always on the internal panel** (falls back to the primary output if it's off).
 
+### System files (not stowed)
+
+These live outside `$HOME`, so set them up once on a new install:
+
+```bash
+# Lid closed + monitor gone (KVM switched away) on AC: lock instead of suspending
+sudo mkdir -p /etc/systemd/logind.conf.d
+printf '[Login]\nHandleLidSwitchExternalPower=lock\n' | sudo tee /etc/systemd/logind.conf.d/lid.conf
+sudo systemctl reload systemd-logind
+
+# Login screen on the external monitor (root-owned copy: re-run after updating lidmon)
+sudo install -Dm755 ~/bin/lidmon/lidmon /usr/local/bin/lidmon
+sudo mkdir -p /etc/lightdm/lightdm.conf.d
+sudo tee /etc/lightdm/lightdm.conf.d/20-lidmon.conf <<'EOF'
+[Seat:*]
+display-setup-script=sh -c 'XDG_RUNTIME_DIR=/run timeout 15 /usr/local/bin/lidmon --position left-of apply; exit 0'
+EOF
+
+# Only if autorandr is installed: stop it from rearranging monitors on hotplug
+sudo systemctl mask autorandr.service
+sudo ln -s /dev/null /etc/udev/rules.d/40-monitor-hotplug.rules
+sudo udevadm control --reload
+```
+
+The USB-HDMI adapter (`345f:9133`) uses the DKMS driver from [ms91xx-linux-drm](https://github.com/bambinounos/ms91xx-linux-drm). After removing or replacing a display driver, run `sudo dracut-rebuild`: the boot image keeps the old one otherwise.
+
 ---
 
 ## Lock Screen
