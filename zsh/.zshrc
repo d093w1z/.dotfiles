@@ -181,10 +181,6 @@ else
 fi
 
 
-# 2) Syntax highlighting — MUST BE LAST
-if [ -f /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.plugin.zsh ]; then
-    . /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.plugin.zsh
-fi
 claude-ghost() (
   set -e
   local tmp_dir
@@ -211,3 +207,7 @@ claude-ghost() (
     "$@"
 )
 
+# 2) Syntax highlighting — MUST BE LAST
+if [ -f /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.plugin.zsh ]; then
+    . /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.plugin.zsh
+fi
