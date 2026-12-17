@@ -207,6 +207,14 @@ super + {_,shift,shift + ctrl} + x
 XF86MonBrightness{Up,Down}
 	brightnessctl -q set 5%{+,-} && dunstify -a brightness -r 5553 -t 1500 -h int:value:"$(brightnessctl -m | cut -d, -f4 | tr -d %)" Brightness
 
+# toggle cooler boost (fans at max)
+super + shift + f
+	~/bin/fan-boost toggle
+
+# fan / performance menu (presets and single settings)
+super + ctrl + f
+	~/bin/fan-boost menu
+
 # switch audio output (headset / speakers / monitor); playing audio follows
 super + a
 	~/bin/audio-switch out

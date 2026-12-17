@@ -31,8 +31,8 @@ entry    { placeholder: "Search"; placeholder-color: #8A8F94; cursor: text; }
 listview { lines: 8; fixed-height: false; scrollbar: false; spacing: 2px; }
 
 element                 { padding: 6px 10px; spacing: 10px; border-radius: 4px; }
-element normal.active   { text-color: @active; }
-element normal.urgent   { text-color: @urgent; }
+element normal.active, element alternate.active   { text-color: @active; }
+element normal.urgent, element alternate.urgent   { text-color: @urgent; }
 element selected        { background-color: @background-alt; text-color: @selected; }
 element-icon            { size: 1.2em; }
 element-text            { text-color: inherit; vertical-align: 0.5; }

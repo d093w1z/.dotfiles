@@ -106,6 +106,8 @@ git submodule update --remote
 | `Super + x` | Lock screen |
 | `Super + Shift + x` | Power menu (lock, suspend, logout, Windows, reboot, shutdown) |
 | `Super + Shift + Ctrl + x` | Lock and suspend |
+| `Super + Shift + f` | Toggle cooler boost (fans at max) |
+| `Super + Ctrl + f` | Fan / performance menu |
 | `Alt + Space` | Obsidian scratchpad |
 | `Alt + f` | File manager (Thunar) scratchpad |
 | `Print` | Screenshot to clipboard and `~/Pictures/Screenshots` |
@@ -182,6 +184,19 @@ The power menu's Windows option runs `~/bin/boot-to-windows`, which sets UEFI **
 ```bash
 echo "$USER ALL=(root) NOPASSWD: /usr/bin/efibootmgr --bootnext 0003" \
   | sudo tee /etc/sudoers.d/boot-to-windows && sudo chmod 440 /etc/sudoers.d/boot-to-windows
+```
+
+---
+
+## Fan Control (MSI)
+
+`Super + Shift + f`, or a click on polybar's fan module, toggles cooler boost through `~/bin/fan-boost`. `Super + Ctrl + f`, or a right click, opens a menu with presets and single settings. It needs the [msi-ec](https://github.com/BeardOverflow/msi-ec) driver and a passwordless sudo rule for the four files it writes:
+
+```bash
+yay -S msi-ec-dkms-git
+d=/sys/devices/platform/msi-ec; t=/usr/bin/tee
+echo "$USER ALL=(root) NOPASSWD: $t $d/cooler_boost, $t $d/fan_mode, $t $d/shift_mode, $t $d/super_battery" \
+  | sudo tee /etc/sudoers.d/fan-boost && sudo chmod 440 /etc/sudoers.d/fan-boost
 ```
 
 ---
