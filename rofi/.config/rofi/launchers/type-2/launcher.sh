@@ -16,5 +16,5 @@ theme="theme"
 
 ## Run
 rofi \
-    -show drun \
+    -show drun -show-icons \
     -theme ${dir}/${theme}.rasi

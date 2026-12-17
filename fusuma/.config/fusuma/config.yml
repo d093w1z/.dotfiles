@@ -22,7 +22,7 @@ swipe:
     right:
       command: 'bspc node -d next.local --follow'
     up:
-      command: 'rofi -show window'                              # window switcher
+      command: 'rofi -show window -show-icons'                              # window switcher
     down:
       command: 'bspc node -t ~fullscreen'                       # toggle fullscreen
 

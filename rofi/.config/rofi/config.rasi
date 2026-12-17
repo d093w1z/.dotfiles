@@ -6,7 +6,8 @@ configuration {
 	filter: "";
 	scroll-method: 0;
 	normalize-match: true;
-	show-icons: true;
+	/* off so dmenu-style lists have no empty icon column; launcher and window switcher pass -show-icons */
+	show-icons: false;
 	icon-theme: "Qogir-Dark";
   /*	cache-dir: ;*/
 	steal-focus: false;
@@ -49,7 +50,7 @@ configuration {
 
 	/*---------- Window switcher settings ----------*/
 	window-match-fields: "title,class,role,name,desktop";
-	window-format: "{w} - {c} - {t:0}";
+	window-format: "{w}   {t:0}";
 	window-thumbnail: false;
 
 	/*---------- Combi settings ----------*/

@@ -12,7 +12,7 @@ super + space
 
 # program switcher
 super + Tab
-	rofi -show window
+	rofi -show window -show-icons
 
 
 # make sxhkd reload its configuration files:
@@ -23,10 +23,11 @@ super + Escape
 # bspwm hotkeys
 #
 
-# quit/restart bspwm
+# quit bspwm
 super + alt + q
 	~/bin/confirm.sh "Quit bspwm?" "Quit bspwm" && bspc quit
 
+# restart bspwm
 super + alt + r
 	bspc wm --restart
 
@@ -68,6 +69,7 @@ super + ctrl + {m,x,y,z}
 super + {h,j,k,l}
 	bspc node -f {west,south,north,east} || bspc monitor -f {west,south,north,east}
 
+# swap with the window in a direction, or move to the next monitor
 super + shift + {h,j,k,l}
 	bspc node -s {west,south,north,east} || bspc node -m {west,south,north,east} --follow
 
@@ -189,7 +191,7 @@ super + v
 
 # show this file's bindings in rofi (comment above each binding = description)
 super + slash
-	awk '/^$/\{d=""\} /^# / && d=="" \{d=substr($0,3)\} /^[a-zA-Z]/\{printf "%-36s %s\n", $0, d; d=""\}' ~/.config/sxhkd/sxhkdrc | rofi -dmenu -i -p keys -theme-str 'window \{width: 45em;\}'
+	awk '/^$/\{d=""\} /^# / && d=="" \{d=substr($0,3)\} /^[a-zA-Z]/\{printf "%-36s %s\n", $0, d; d=""\}' ~/.config/sxhkd/sxhkdrc | rofi -dmenu -i -p keys -theme-str 'window \{width: 45em;\} listview \{lines: 16;\}'
 
 #
 # session
@@ -227,9 +229,11 @@ super + ctrl + a
 alt + a
 	bash ~/bin/bspwm-scratchpad wiremix "alacritty --class wiremix -o window.dimensions.columns=110 -o window.dimensions.lines=30 -e wiremix" >> ~/bin/logs/wiremix.log 2>&1
 
-# volume (default output only)
+# mute (default output only)
 XF86AudioMute
 	~/bin/vol_ctrl.sh mute &
+
+# volume (default output only)
 XF86Audio{Lower,Raise}Volume
 	~/bin/vol_ctrl.sh {-,+}5% &
 
