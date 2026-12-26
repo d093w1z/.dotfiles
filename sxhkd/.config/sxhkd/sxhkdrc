@@ -169,7 +169,7 @@ alt + Return
 
 # file manager scratchpad
 alt + f
-	bash ~/bin/bspwm-scratchpad thunar >> ~/bin/logs/thunar.log 2>&1
+	bash ~/bin/bspwm-scratchpad dolphin >> ~/bin/logs/dolphin.log 2>&1
 
 # toggle redshift (night light) on/off
 super + shift + r

@@ -23,7 +23,7 @@ fi
 
 # CMDs (add your apps here)
 term_cmd='alacritty'
-file_cmd='thunar'
+file_cmd='dolphin'
 text_cmd='geany'
 web_cmd='firefox'
 music_cmd='alacritty -e ncmpcpp'

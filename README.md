@@ -31,7 +31,7 @@ stow -n zsh       # dry-run preview
 sudo pacman -S bspwm sxhkd polybar picom alacritty rofi dunst feh stow \
   xdo jq xorg-xprop xorg-xwininfo xorg-xrandr xss-lock scrot imagemagick \
   playerctl brightnessctl maim xclip xdg-user-dirs efibootmgr \
-  network-manager-applet blueman redshift syncthing thunar obsidian rofimoji \
+  network-manager-applet blueman redshift syncthing dolphin obsidian rofimoji \
   zsh-autosuggestions zsh-autocomplete zsh-syntax-highlighting fastfetch \
   noto-fonts noto-fonts-cjk ttf-inconsolata-nerd
 
@@ -109,7 +109,7 @@ git submodule update --remote
 | `Super + Shift + f` | Toggle cooler boost (fans at max) |
 | `Super + Ctrl + f` | Fan / performance menu |
 | `Alt + Space` | Obsidian scratchpad |
-| `Alt + f` | File manager (Thunar) scratchpad |
+| `Alt + f` | File manager (Dolphin) scratchpad |
 | `Print` | Screenshot to clipboard and `~/Pictures/Screenshots` |
 | `Shift + Print` | Rofi screenshot applet |
 | `Ctrl + {space, Shift + space, grave}` | Dunst: close / close all / history |
