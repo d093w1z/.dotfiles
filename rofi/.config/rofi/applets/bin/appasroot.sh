@@ -15,18 +15,18 @@ mesg='Run Applications as Root'
 
 if [[ "$theme" == *'type-1'* ]]; then
 	list_col='1'
-	list_row='5'
+	list_row='4'
 	win_width='400px'
 elif [[ "$theme" == *'type-3'* ]]; then
 	list_col='1'
-	list_row='5'
+	list_row='4'
 	win_width='120px'
 elif [[ "$theme" == *'type-5'* ]]; then
 	list_col='1'
-	list_row='5'
+	list_row='4'
 	win_width='520px'
 elif [[ ( "$theme" == *'type-2'* ) || ( "$theme" == *'type-4'* ) ]]; then
-	list_col='5'
+	list_col='4'
 	list_row='1'
 	win_width='670px'
 fi
@@ -35,16 +35,14 @@ fi
 layout=`cat ${theme} | grep 'USE_ICON' | cut -d'=' -f2`
 if [[ "$layout" == 'NO' ]]; then
 	option_1=" Alacritty"
-	option_2=" Thunar"
-	option_3=" Geany"
-	option_4=" Ranger"
-	option_5=" Vim"
+	option_2=" Geany"
+	option_3=" Ranger"
+	option_4=" Vim"
 else
 	option_1=""
-	option_2=""
-	option_3=""
-	option_4=""
-	option_5=""
+	option_2=""
+	option_3=""
+	option_4=""
 fi
 
 # Rofi CMD
@@ -61,7 +59,7 @@ rofi_cmd() {
 
 # Pass variables to rofi dmenu
 run_rofi() {
-	echo -e "$option_1\n$option_2\n$option_3\n$option_4\n$option_5" | rofi_cmd
+	echo -e "$option_1\n$option_2\n$option_3\n$option_4" | rofi_cmd
 }
 
 # Execute Command
@@ -70,12 +68,10 @@ run_cmd() {
 	if [[ "$1" == '--opt1' ]]; then
 		${polkit_cmd} alacritty
 	elif [[ "$1" == '--opt2' ]]; then
-		${polkit_cmd} dbus-run-session thunar
-	elif [[ "$1" == '--opt3' ]]; then
 		${polkit_cmd} geany
-	elif [[ "$1" == '--opt4' ]]; then
+	elif [[ "$1" == '--opt3' ]]; then
 		${polkit_cmd} alacritty -e ranger
-	elif [[ "$1" == '--opt5' ]]; then
+	elif [[ "$1" == '--opt4' ]]; then
 		${polkit_cmd} alacritty -e vim
 	fi
 }
@@ -94,9 +90,6 @@ case ${chosen} in
         ;;
     $option_4)
 		run_cmd --opt4
-        ;;
-    $option_5)
-		run_cmd --opt5
         ;;
 esac
 
