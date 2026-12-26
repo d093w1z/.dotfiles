@@ -31,7 +31,7 @@ stow -n zsh       # dry-run preview
 sudo pacman -S bspwm sxhkd polybar picom alacritty rofi dunst feh stow \
   xdo jq xorg-xprop xorg-xwininfo xorg-xrandr xss-lock scrot imagemagick \
   playerctl brightnessctl maim xclip xdg-user-dirs efibootmgr \
-  network-manager-applet blueman redshift syncthing dolphin obsidian rofimoji \
+  network-manager-applet blueman redshift syncthing dolphin ark 7zip obsidian rofimoji \
   zsh-autosuggestions zsh-autocomplete zsh-syntax-highlighting fastfetch \
   noto-fonts noto-fonts-cjk ttf-inconsolata-nerd
 
