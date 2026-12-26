@@ -11,6 +11,10 @@ OUTPUT_LOG="$LOG_DIR/bspwm_output.log"
 ERROR_LOG="$LOG_DIR/bspwm_error.log"
 DEBUG=false   # Set to true to enable set -x tracing
 
+# Qt apps follow the GTK theme (Arc-Dark); otherwise Dolphin mixes light and dark colours
+export QT_QPA_PLATFORMTHEME=gtk3
+dbus-update-activation-environment --systemd QT_QPA_PLATFORMTHEME   # for D-Bus-launched apps
+
 
 ###############################################################################
 # UTILITY FUNCTIONS
